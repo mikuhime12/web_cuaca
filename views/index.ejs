@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Cek Cuaca</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Cek Cuaca & Pakaian</h2>
+
+        <form action="/cuaca" method="POST">
+            <div class="search_group">
+            <input type="text" name="kota" placeholder="Masukkan nama kota...(contoh:ngawi)" required>
+            <button type="submit">Cari</button>
+            </div>
+        </form>
+
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+
+        <% if(cuaca) { %>
+            <div class="hasilBox">
+                <h3><%= cuaca.namaKota %>, <%= cuaca.negara %></h3>
+                <p><strong>Suhu:</strong><%= cuaca.suhu %>°C</p>
+                <p><strong>Kondisi:</strong><%= cuaca.deskripsi %></p>
+                <p><strong>Kelembapan:</strong><%= cuaca.kelembapan %>%</p>
+
+                <div class="rekomendasi">
+                    👕 Rekomendasi Pakaian:<br>
+                    <span style="font-weight: normal; font-size: 14px;"><%= cuaca.pakaian %></span>
+                </div>
+            </div>
+       <% } %>
+    </div>
+</body>
+</html>
